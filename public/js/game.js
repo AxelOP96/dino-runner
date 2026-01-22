@@ -26,7 +26,7 @@ class DinoGame {
     };
 
     // Physics
-    this.gravity = 0.6;
+    this.gravity = 0.5;
     this.jumpStrength = -12;
 
     // Ground
@@ -42,6 +42,7 @@ class DinoGame {
   init() {
     this.setupEventListeners();
     this.gameLoop();
+    this.updateHighScore();
     this.updateStatus("Click to Start!");
   }
   setupEventListeners() {
@@ -317,11 +318,23 @@ updateGameDifficulty() {
    console.log(`Game Over! Final Score: ${Math.floor(this.score)}`);
     }
 
-    loadHighScore() {}
+    loadHighScore() {
+        return parseInt(localStorage.getItem("dinoHighScore")) || 0;
+    }
 
-    saveHighScore() {}
+    saveHighScore() {
+        if (Math.floor(this.score) > this.highScore) {
+        this.highScore = Math.floor(this.score);
+        localStorage.setItem("dinoHighScore", this.highScore);
+        console.log(`New High Score: ${this.highScore}!`);
+    }
+    }
 
-    updateHighScore() {}
+    updateHighScore() {
+        if (this.highScoreElement) {
+        this.highScoreElement.textContent = this.highScore;
+    }
+    }
 
     drawGameOver() {
         // Semi-transparent overlay
@@ -387,5 +400,7 @@ async function checkHealth() {
 window.addEventListener("load", () => {
   checkHealth();
   new DinoGame();
-  console.log("Stage 2 complete: Canvas game with controls ready!");
+  console.log(
+    "Stage 3 complete: Full game with obstacles and collision detection!",
+  );
 });
